@@ -257,7 +257,7 @@ main{flex:1;padding:8px 16px 20px;}
 .wp-reset{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--amber);background:var(--amber-dim);border:1px solid rgba(255,158,68,.25);padding:5px 10px;border-radius:99px;}
 .wp-reset:active{transform:scale(.95);}
 .wp-reset svg{width:12px;height:12px;}
-.wpick-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.wpick-row{display:flex;flex-wrap:wrap;gap:6px;}
 .wpick-row::-webkit-scrollbar{display:none;}
 .wp-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;transition:.14s;}
 .wp-chip:active{transform:scale(.94);}
@@ -3545,7 +3545,10 @@ document.getElementById('weekLabel').onclick=()=>{ weekOffset=0; activeDayIdx=to
 document.getElementById('weekLabel').style.cursor='pointer';
 // swipe orizzontale tra i giorni (solo viste legate al giorno)
 (function(){ let x0=null,y0=null;
-  main.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  main.addEventListener('touchstart',e=>{
+    // niente swipe-giorno se il tocco parte da una fila scorrevole/selettore (schede, attrezzatura, chip)
+    let el=e.target; while(el&&el!==main){ if(el.classList&&(el.classList.contains('wpick')||el.scrollWidth>el.clientWidth+2&&getComputedStyle(el).overflowX!=='visible')){ x0=null; return; } el=el.parentElement; }
+    x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
   main.addEventListener('touchend',e=>{
     if(x0==null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
     x0=null; if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6) return;
