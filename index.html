@@ -1215,13 +1215,13 @@ const WORKOUTS_FB = {
 
 /* ============================================================
    UPPER/LOWER 4+1 — piano Massa (nov 2026)
-   Lun=Upper A · Mar=Lower A · Gio=Upper B · Ven=Lower B · Sab=Upper C (facoltativo)
+   Lun=Upper A · Mar=Lower A · Gio=Upper B · Ven=Lower B · Sab=Upper C — 65% parte alta / 35% gambe
    Reps/recuperi fissi per esercizio (fixedScheme): doppia progressione, RIR 1–2,
    ciclo 6 settimane con scarico nella 6ª (stessi carichi, metà serie).
    ============================================================ */
 const SCHEDULE_UL = { mon:'UA', tue:'LA', wed:null, thu:'UB', fri:'LB', sat:'UC', sun:null };
 const WORKOUTS_UL = {
-  UA:{ title:'Upper A', focus:'Forza · Petto · Dorso · Braccia',
+  UA:{ title:'Upper A', focus:'Forza · Petto · Dorso · Spalle · Braccia',
     ex:[
       {sets:4, reps:'6–8', rpe:'8–9', rest:180, main:true, load:true,
         gym:{n:'Panca piana bilanciere', note:'Scapole retratte, piedi piantati. Sali di 2,5 kg quando chiudi 4×8.'},
@@ -1239,10 +1239,10 @@ const WORKOUTS_UL = {
         gym:{n:'Lat machine presa prona', note:'Petto in fuori, porta la sbarra allo sterno.'},
         db:{n:'Pullover manubrio / rematore 1 braccio', note:'Allungamento del gran dorsale.'},
         home:{n:'Australian pull-up (sotto un tavolo)', note:'Corpo rigido, petto al bordo.'} },
-      {sets:2, reps:'12–15', rpe:'9', rest:60, load:true,
-        gym:{n:'Croci ai cavi', note:'Strizza a fine corsa, braccia morbide.'},
-        db:{n:'Croci manubri', note:'Massimo allungamento, non toccare in basso.'},
-        home:{n:'Push-up larghi lenti', note:'3" in discesa, allunga il petto.'} },
+      {sets:3, reps:'12–15', rpe:'9', rest:60, load:true,
+        gym:{n:'Alzate laterali manubri', note:'Lento, niente slancio. Deltoide medio: spalle larghe.'},
+        db:{n:'Alzate laterali manubri', note:'Controllato, gomito leggermente piegato.'},
+        home:{n:'Alzate laterali con elastico', note:'Movimento lento, tensione costante.'} },
       {sets:3, reps:'10–12', rpe:'9', rest:60, load:true,
         gym:{n:'Curl manubri su panca inclinata', note:'Massimo allungamento del bicipite, gomiti fermi.'},
         db:{n:'Curl manubri su panca inclinata', note:'Massimo allungamento del bicipite, gomiti fermi.'},
@@ -1251,6 +1251,14 @@ const WORKOUTS_UL = {
         gym:{n:'Pushdown tricipiti al cavo', note:'Gomiti incollati ai fianchi, estensione completa.'},
         db:{n:'Skull crusher manubri', note:'Gomiti puntati al soffitto, fermi.'},
         home:{n:'Dips tra due sedie', note:'Scendi a 90°, tricipiti.'} },
+      {sets:2, reps:'15', rpe:'8', rest:45,
+        gym:{n:'Face pull ai cavi', note:'Salute della spalla: bilancia tutta la spinta della settimana.'},
+        db:{n:'Rear delt fly manubri', note:'Busto inclinato, apri lento.'},
+        home:{n:'Band pull-apart', reps:'20', note:'Scapole che si avvicinano.'} },
+      {sets:2, reps:'12–15', rpe:'9', rest:45,
+        gym:{n:'Crunch ai cavi', note:'Arrotola il busto, non tirare con le braccia.'},
+        db:{n:'Crunch con peso', note:'Contrai, non tirare il collo.'},
+        home:{n:'Reverse crunch', note:'Addome basso, controllo.'} },
     ]},
   LA:{ title:'Lower A', focus:'Squat · Quadricipiti · Femorali',
     ex:[
@@ -1274,10 +1282,6 @@ const WORKOUTS_UL = {
         gym:{n:'Calf raise in piedi', note:'Pausa 1" in alto e 1" in allungamento.'},
         db:{n:'Calf raise monopodalico + manubrio', note:'Su uno scalino, ROM completo.'},
         home:{n:'Calf raise monopodalico su scalino', reps:'15–20', note:'Pausa 1" in alto, scendi lento.'} },
-      {sets:3, reps:'10–15', rpe:'9', rest:60,
-        gym:{n:'Crunch ai cavi', note:'Arrotola il busto, non tirare con le braccia.'},
-        db:{n:'Crunch con peso', note:'Contrai, non tirare il collo.'},
-        home:{n:'Reverse crunch', note:'Addome basso, controllo.'} },
     ]},
   UB:{ title:'Upper B', focus:'Ipertrofia · Petto alto · Spalle · Dorso',
     ex:[
@@ -1294,7 +1298,7 @@ const WORKOUTS_UL = {
         db:{n:'Rematore manubrio a un braccio', note:'Tira al fianco, niente torsione del busto.'},
         home:{n:'Rematore elastico 1 braccio', note:'Contrazione scapolare a fine movimento.'} },
       {sets:4, reps:'12–15', rpe:'9', rest:60, load:true,
-        gym:{n:'Alzate laterali manubri / cavo', note:'Lento, niente slancio. Deltoide medio.'},
+        gym:{n:'Alzate laterali al cavo', note:'Tensione costante su tutto l\'arco. Deltoide medio.'},
         db:{n:'Alzate laterali manubri', note:'Controllato, gomito leggermente piegato.'},
         home:{n:'Alzate laterali con elastico', note:'Movimento lento, tensione costante.'} },
       {sets:3, reps:'12–15', rpe:'9', rest:60,
@@ -1309,8 +1313,12 @@ const WORKOUTS_UL = {
         gym:{n:'Curl a martello', note:'Presa neutra: brachiale + avambracci.'},
         db:{n:'Curl a martello', note:'Presa neutra, gomiti fermi.'},
         home:{n:'Curl martello con elastico', note:'Presa neutra, controllo.'} },
+      {sets:2, reps:'10–15', rpe:'9', rest:45,
+        gym:{n:'Hanging leg raise', note:'Niente oscillazioni, porta il bacino in retroversione.'},
+        db:{n:'Leg raise a terra', note:'Zona lombare a terra.'},
+        home:{n:'Leg raise / reverse crunch', note:'Addome basso, controllo.'} },
     ]},
-  LB:{ title:'Lower B', focus:'Anca · Glutei · Femorali',
+  LB:{ title:'Lower B', focus:'Anca · Glutei · Femorali (45 min)',
     ex:[
       {sets:4, reps:'8–10', rpe:'8–9', rest:150, main:true, load:true,
         gym:{n:'Hip thrust bilanciere', note:'Pausa 1" in alto, mento retratto, chiudi coi glutei.'},
@@ -1320,7 +1328,7 @@ const WORKOUTS_UL = {
         gym:{n:'Squat bulgaro manubri', note:'Busto leggermente inclinato per più gluteo.'},
         db:{n:'Squat bulgaro manubri', note:'Busto leggermente inclinato per più gluteo.'},
         home:{n:'Squat bulgaro (corpo libero)', reps:'12–15/gamba', note:'Pausa 1" in basso.'} },
-      {sets:3, reps:'12–15', rpe:'9', rest:90, load:true,
+      {sets:2, reps:'12–15', rpe:'9', rest:75, load:true,
         gym:{n:'Leg extension', note:'Strizza in alto 1", quadricipite isolato.'},
         db:{n:'Squat goblet tempo 3-1-1', note:'Discesa 3", pausa in basso.'},
         home:{n:'Sissy squat', note:'Focus quadricipite, controllo.'} },
@@ -1328,19 +1336,19 @@ const WORKOUTS_UL = {
         gym:{n:'Leg curl sdraiato', note:'Bacino a contatto con la panca, ritorno lento.'},
         db:{n:'Stacchi rumeni manubri', note:'Allungamento dei femorali.'},
         home:{n:'Stacco rumeno monopodalico', note:'Schiena neutra.'} },
-      {sets:4, reps:'12–15', rpe:'9', rest:60, load:true,
+      {sets:3, reps:'12–15', rpe:'9', rest:60, load:true,
         gym:{n:'Calf raise seduto', note:'Soleo: pausa in allungamento.'},
         db:{n:'Calf raise seduto con manubri', note:'Manubri sulle ginocchia, ROM pieno.'},
         home:{n:'Calf raise monopodalico', reps:'15–20', note:'ROM pieno, pausa in alto.'} },
-      {sets:3, reps:'10–15', rpe:'9', rest:60,
-        gym:{n:'Hanging leg raise', note:'Niente oscillazioni, porta il bacino in retroversione.'},
-        db:{n:'Leg raise a terra', note:'Zona lombare a terra.'},
-        home:{n:'Leg raise / reverse crunch', note:'Addome basso, controllo.'} },
     ]},
-  UC:{ title:'Upper C (facoltativo)', focus:'Spalle · Braccia · Petto alto',
+  UC:{ title:'Upper C', focus:'Spalle · Braccia · Petto alto',
     ex:[
+      {sets:3, reps:'10–12', rpe:'8–9', rest:120, main:true, load:true,
+        gym:{n:'Shoulder press macchina / lento avanti', note:'Spinta controllata sopra la testa. Se hai dormito poco, salta questa seduta, non un giorno gambe.'},
+        db:{n:'Military press manubri seduto', note:'Schiena supportata, niente arco.'},
+        home:{n:'Pike push-up', note:'Bacino alto, spinta verticale.'} },
       {sets:3, reps:'12–15', rpe:'9', rest:90, load:true,
-        gym:{n:'Croci ai cavi dal basso', note:'Dal basso verso l\'alto: petto alto. Solo se hai dormito ≥7 h.'},
+        gym:{n:'Croci ai cavi dal basso', note:'Dal basso verso l\'alto: petto alto.'},
         db:{n:'Croci su panca inclinata', note:'Allungamento, controllo.'},
         home:{n:'Push-up decline lenti', note:'Petto alto, 3" in discesa.'} },
       {sets:4, reps:'12–15', rpe:'9', rest:60, load:true,
@@ -1351,7 +1359,7 @@ const WORKOUTS_UL = {
         gym:{n:'Rear delt fly ai cavi / reverse pec-deck', note:'Spalla posteriore, apri lento.'},
         db:{n:'Rear delt fly manubri', note:'Busto inclinato.'},
         home:{n:'Band pull-apart', reps:'20', note:'Scapole che si avvicinano.'} },
-      {sets:3, reps:'12', rpe:'9', rest:60, load:true,
+      {sets:3, reps:'10–12', rpe:'9', rest:60, load:true,
         gym:{n:'Curl ai cavi', note:'Tensione costante, gomiti fermi.'},
         db:{n:'Curl manubri alternati', note:'Supinazione completa.'},
         home:{n:'Curl con elastico', note:'Supinazione completa.'} },
@@ -1368,7 +1376,7 @@ const UL_TARGETS = { train:{kcal:2700, pro:178, fat:72}, rest:{kcal:2350, pro:17
 const PROGRAMS = {
   upper:    { name:'Upper Focus', desc:'Split A/B/C/D orientato al frame builder', schedule:SCHEDULE_UPPER, workouts:WORKOUTS_UPPER, wshort:{A:'Push',B:'Lower',C:'Pull',D:'Upper'} },
   fullbody: { name:'Full-Body 3×', desc:'Ipertrofia, frequenza alta, ideale per chi viaggia', schedule:SCHEDULE_FB, workouts:WORKOUTS_FB, wshort:{FA:'Full A',FB:'Full B',FC:'Full C'} },
-  ul5:      { name:'Massa Upper/Lower', desc:'Palestra 4 giorni + sabato facoltativo, piano Massa nov 2026', schedule:SCHEDULE_UL, workouts:WORKOUTS_UL, wshort:{UA:'Up A',LA:'Low A',UB:'Up B',LB:'Low B',UC:'Up C'}, fixedScheme:true, targets:UL_TARGETS },
+  ul5:      { name:'Massa Upper/Lower', desc:'Palestra 5 giorni: 3 upper + 2 lower (65/35), piano Massa', schedule:SCHEDULE_UL, workouts:WORKOUTS_UL, wshort:{UA:'Up A',LA:'Low A',UB:'Up B',LB:'Low B',UC:'Up C'}, fixedScheme:true, targets:UL_TARGETS },
 };
 function programKey(){ return state.profile.program || (goal().key==='mass'?'fullbody':'upper'); }
 function activeProgram(){ return PROGRAMS[programKey()]||PROGRAMS.upper; }
